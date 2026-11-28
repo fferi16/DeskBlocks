@@ -1,0 +1,9 @@
+# A lefordított program – a build.ps1 állítja elő
+*.exe
+*.pdb
+
+# A program saját adatai (a blokkok sorrendje, napló) – gépenként más, személyes fájlneveket tartalmaz
+data/
+
+# Géphez kötött segédszkriptek
+tools/
