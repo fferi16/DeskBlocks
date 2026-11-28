@@ -11,12 +11,12 @@ using SD = System.Drawing;
 using VB = Microsoft.VisualBasic.FileIO;
 using WF = System.Windows.Forms;
 
-[assembly: AssemblyTitle("Asztalfiók")]
-[assembly: AssemblyProduct("Asztalfiók")]
-[assembly: AssemblyDescription("Asztali ikonok blokkokba rendezese, Android-mappa modra")]
+[assembly: AssemblyTitle("DeskBlocks")]
+[assembly: AssemblyProduct("DeskBlocks")]
+[assembly: AssemblyDescription("Android-style icon blocks for the Windows desktop")]
 [assembly: AssemblyVersion("2.0.0.0")]
 
-namespace Asztalfiok
+namespace DeskBlocks
 {
     static class Program
     {
@@ -24,7 +24,7 @@ namespace Asztalfiok
         static void Main()
         {
             bool created;
-            using (Mutex mutex = new Mutex(true, "Asztalfiok_SingleInstance_7C1E", out created))
+            using (Mutex mutex = new Mutex(true, "DeskBlocks_SingleInstance_7C1E", out created))
             {
                 if (!created) return;   // mar fut
                 WF.Application.EnableVisualStyles();
@@ -56,7 +56,7 @@ namespace Asztalfiok
         public bool DragActive;
 
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        const string RunName = "Asztalfiok";
+        const string RunName = "DeskBlocks";
 
         readonly List<TileWindow> tiles = new List<TileWindow>();
         WF.NotifyIcon tray;
@@ -477,7 +477,7 @@ namespace Asztalfiok
             // Kesleltetve, hogy egy folyamatban levo huzas ne akadjon meg a figyelmezteto ablak miatt.
             Application.Current.Dispatcher.BeginInvoke(new Action(delegate
             {
-                MessageBox.Show(text, "Asztalfiók", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(text, "DeskBlocks", MessageBoxButton.OK, MessageBoxImage.Warning);
             }));
         }
 
@@ -703,7 +703,7 @@ namespace Asztalfiok
         {
             MessageBoxResult res = MessageBox.Show(
                 "Törlöd a(z) „" + tile.Block.Name + "” blokkot?\n\nA benne lévő elemek visszakerülnek az asztalra, semmi nem vész el.",
-                "Asztalfiók", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+                "DeskBlocks", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
             if (res != MessageBoxResult.Yes) return;
             if (popup != null) popup.SafeClose();
             BlockData b = tile.Block;
@@ -775,7 +775,7 @@ namespace Asztalfiok
         void BuildTray()
         {
             tray = new WF.NotifyIcon();
-            tray.Text = "Asztalfiók";
+            tray.Text = "DeskBlocks";
             try { tray.Icon = MakeTrayIcon(); } catch { tray.Icon = SD.SystemIcons.Application; }
 
             WF.ContextMenuStrip menu = new WF.ContextMenuStrip();

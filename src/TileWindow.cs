@@ -5,7 +5,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 
-namespace Asztalfiok
+namespace DeskBlocks
 {
     // A blokk az asztalon egy valodi mappa, a kepet a Windows rajzolja ki (a mappa sajat ikonja).
     // Ez az ablak lathatatlan reteg az ikon cellaja folott: o kezeli a kattintast (kinyilo mappa),
@@ -53,7 +53,7 @@ namespace Asztalfiok
             Left = -10000;      // amig nem tudjuk, hol az ikon, a kepernyon kivul var
             Top = -10000;
             AllowDrop = true;
-            Title = "Asztalfiók - " + block.Name;
+            Title = "DeskBlocks - " + block.Name;
             UseLayoutRounding = true;
 
             highlight = new Border();
@@ -122,7 +122,7 @@ namespace Asztalfiok
         // A blokk tartalma vagy neve valtozott: cim frissitese, es szukseg eseten uj ikon.
         public void Refresh()
         {
-            Title = "Asztalfiók - " + Block.Name;
+            Title = "DeskBlocks - " + Block.Name;
             core.EnsureIcon(Block);
         }
 
@@ -223,7 +223,7 @@ namespace Asztalfiok
             menu.Items.Add(MakeItem("Új blokk", delegate { core.NewBlock(this); }));
             menu.Items.Add(MakeItem("Blokk törlése", delegate { core.DeleteBlock(this); }));
             menu.Items.Add(new Separator());
-            menu.Items.Add(MakeItem("Kilépés az Asztalfiókból", delegate { core.Quit(); }));
+            menu.Items.Add(MakeItem("Kilépés a DeskBlocksból", delegate { core.Quit(); }));
             menu.PlacementTarget = highlight;
             menu.Closed += delegate { SendToBottom(); };
             Native.SetForegroundWindow(Hwnd);

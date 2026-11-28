@@ -6,7 +6,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace Asztalfiok
+namespace DeskBlocks
 {
     // 48 keppontos rendszerikonok lekerese es gyorsitotarazasa.
     static class Icons

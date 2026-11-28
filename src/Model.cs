@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Text;
 using System.Web.Script.Serialization;
 
-namespace Asztalfiok
+namespace DeskBlocks
 {
     public class ItemData
     {
@@ -40,12 +40,12 @@ namespace Asztalfiok
     static class Store
     {
         // Ez a rejtett fajl jeloli meg a mappat blokkent, es orzi az azonositojat (atnevezes utan is megtalaljuk).
-        public const string MarkerName = ".asztalfiok";
+        public const string MarkerName = ".deskblocks";
         // A blokk kepfajljainak nevkezdete.
-        public const string IconPrefix = "asztalfiok-";
-        // A program korabbi neven (IkonBlokk) letrehozott fajlok: felismerjuk es atnevezzuk/eltakaritjuk oket.
-        const string LegacyMarkerName = ".ikonblokk";
-        const string LegacyIconPrefix = "ikonblokk-";
+        public const string IconPrefix = "deskblocks-";
+        // A program korabbi nevein letrehozott fajlok: felismerjuk es atnevezzuk/eltakaritjuk oket.
+        static readonly string[] LegacyMarkerNames = new string[] { ".asztalfiok", ".ikonblokk" };
+        static readonly string[] LegacyIconPrefixes = new string[] { "asztalfiok-", "ikonblokk-" };
 
         public static string AppDir;
         public static string DataDir;
@@ -199,15 +199,18 @@ namespace Asztalfiok
         {
             try
             {
-                string legacy = System.IO.Path.Combine(folder, LegacyMarkerName);
                 string current = System.IO.Path.Combine(folder, MarkerName);
-                if (!File.Exists(legacy)) return;
-                File.SetAttributes(legacy, FileAttributes.Normal);
-                if (File.Exists(current)) File.Delete(legacy);
-                else
+                foreach (string legacyName in LegacyMarkerNames)
                 {
-                    File.Move(legacy, current);
-                    File.SetAttributes(current, FileAttributes.Hidden | FileAttributes.System);
+                    string legacy = System.IO.Path.Combine(folder, legacyName);
+                    if (!File.Exists(legacy)) continue;
+                    File.SetAttributes(legacy, FileAttributes.Normal);
+                    if (File.Exists(current)) File.Delete(legacy);
+                    else
+                    {
+                        File.Move(legacy, current);
+                        File.SetAttributes(current, FileAttributes.Hidden | FileAttributes.System);
+                    }
                 }
             }
             catch (Exception ex) { Log("Jelolofajl atnevezese nem sikerult (" + folder + "): " + ex.Message); }
@@ -226,8 +229,11 @@ namespace Asztalfiok
 
         public static bool IsBlockFolder(string path)
         {
-            return Directory.Exists(path)
-                && (File.Exists(System.IO.Path.Combine(path, MarkerName)) || File.Exists(System.IO.Path.Combine(path, LegacyMarkerName)));
+            if (!Directory.Exists(path)) return false;
+            if (File.Exists(System.IO.Path.Combine(path, MarkerName))) return true;
+            foreach (string legacyName in LegacyMarkerNames)
+                if (File.Exists(System.IO.Path.Combine(path, legacyName))) return true;
+            return false;
         }
 
         // Uj blokkmappa letrehozasa az Asztalon.
@@ -317,12 +323,15 @@ namespace Asztalfiok
         public static bool IsHelperFile(string file)
         {
             string n = System.IO.Path.GetFileName(file);
-            bool ownIcon = n.EndsWith(".ico", StringComparison.OrdinalIgnoreCase)
-                && (n.StartsWith(IconPrefix, StringComparison.OrdinalIgnoreCase) || n.StartsWith(LegacyIconPrefix, StringComparison.OrdinalIgnoreCase));
-            return ownIcon
-                || string.Equals(n, MarkerName, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(n, LegacyMarkerName, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(n, "desktop.ini", StringComparison.OrdinalIgnoreCase);
+            if (string.Equals(n, MarkerName, StringComparison.OrdinalIgnoreCase)) return true;
+            if (string.Equals(n, "desktop.ini", StringComparison.OrdinalIgnoreCase)) return true;
+            foreach (string legacyName in LegacyMarkerNames)
+                if (string.Equals(n, legacyName, StringComparison.OrdinalIgnoreCase)) return true;
+            if (!n.EndsWith(".ico", StringComparison.OrdinalIgnoreCase)) return false;
+            if (n.StartsWith(IconPrefix, StringComparison.OrdinalIgnoreCase)) return true;
+            foreach (string legacyPrefix in LegacyIconPrefixes)
+                if (n.StartsWith(legacyPrefix, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
         }
 
         // Parancsikon letrehozasa egy mashol levo fajlra/mappara.

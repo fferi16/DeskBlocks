@@ -11,7 +11,7 @@ using System.Windows.Media.Effects;
 using SD = System.Drawing;
 using WF = System.Windows.Forms;
 
-namespace Asztalfiok
+namespace DeskBlocks
 {
     // A huzott ikon "szelleme": az egeret koveti, kattintani nem lehet ra.
     class GhostWindow : Window
@@ -164,7 +164,7 @@ namespace Asztalfiok
             WindowStartupLocation = WindowStartupLocation.Manual;
             FontFamily = new FontFamily("Segoe UI");
             UseLayoutRounding = true;
-            Title = "Asztalfiók mappa - " + block.Name;
+            Title = "DeskBlocks folder - " + block.Name;
 
             int n = block.Items.Count;
             int cols = n <= 4 ? 2 : (n <= 9 ? 3 : 4);
@@ -490,7 +490,7 @@ namespace Asztalfiok
             catch (Exception ex)
             {
                 Store.Log("Inditas hiba (" + it.Path + "): " + ex.Message);
-                MessageBox.Show("Nem sikerült megnyitni:\n" + it.Path + "\n\n" + ex.Message, "Asztalfiók", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Nem sikerült megnyitni:\n" + it.Path + "\n\n" + ex.Message, "DeskBlocks", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

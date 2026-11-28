@@ -1,9 +1,9 @@
-# A lefordított program – a build.ps1 állítja elő
+# The compiled program - produced by build.ps1
 *.exe
 *.pdb
 
-# A program saját adatai (a blokkok sorrendje, napló) – gépenként más, személyes fájlneveket tartalmaz
+# The app's own data (item order, log) - differs per machine and contains personal file names
 data/
 
-# Géphez kötött segédszkriptek
+# Machine-specific helper scripts
 tools/

@@ -8,7 +8,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace Asztalfiok
+namespace DeskBlocks
 {
     // A blokk mappajanak ikonjat rajzolja meg: lekerekitett, attetszo negyzet a benne levo ikonok kicsinyitett kepevel
     // (mint egy Android-mappa). A kepet a mappa sajat ikonjakent allitja be, igy a Windows rajzolja ki az asztalon.
@@ -22,7 +22,7 @@ namespace Asztalfiok
         {
             StringBuilder sb = new StringBuilder();
             int max = b.Items.Count <= 4 ? 4 : 9;
-            sb.Append("v6:").Append(b.Items.Count == 0 ? 0 : max).Append(':');
+            sb.Append("v7:").Append(b.Items.Count == 0 ? 0 : max).Append(':');
             for (int i = 0; i < b.Items.Count && i < max; i++) sb.Append(b.Items[i].Path).Append('|');
             return sb.ToString();
         }

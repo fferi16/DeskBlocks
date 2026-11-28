@@ -1,114 +1,116 @@
-# Asztalfiók
+# DeskBlocks
 
-Android-stílusú „mappák” a Windows asztalára: az ikonokat blokkokba rendezheted, a blokk kattintásra áttetsző panelként nyílik ki, és onnan indítod, amit keresel.
+Android-style folders for the Windows desktop. Group your icons into blocks; a block opens as a translucent panel on click, and you launch what you need from there.
 
-> **In English:** Android-style folders for the Windows desktop. Icons are grouped into blocks; a block is a real folder on your Desktop with a generated "folder of icons" picture, and it opens as a frosted-glass popup on click. The UI and this README are in Hungarian.
+![Overview: blocks on the desktop, one block opened, and an icon being dragged back out to the desktop](docs/overview.svg)
 
-![Áttekintő ábra: blokkok az asztalon, egy kinyitott blokk, és egy ikon kihúzása az asztalra](docs/attekintes.svg)
+## What it does
 
-## Mit tud
+- **Blocks on the desktop.** A block is a small tile showing miniatures of the icons inside it, like a folder on an Android phone.
+- **Opens on click.** A frosted-glass panel appears with the block's icons; one click starts the program or opens the file.
+- **Organise by dragging.** Drag an icon onto a block to put it in, drag it out of an open block to put it back on the desktop (where you drop it), or drag it onto another block to move it there.
+- **Lives alongside ordinary icons.** What is in a block is not on the desktop; what is not in a block stays a normal Windows icon.
+- **Everything stays visible in File Explorer.** A block is a real folder in your Desktop folder, so your files are right there under `Desktop`. Nothing is hidden away.
+- **Nothing to install.** One small program, built with the compiler that ships with Windows.
 
-- **Blokkok az asztalon.** Egy blokk egy kis csempe, rajta a benne lévő ikonok kicsinyített képe – ahogy az Android-telefonok mappái.
-- **Kattintásra kinyílik.** Áttetsző „tejüveg” panel jelenik meg a blokk ikonjaival; egy kattintás, és indul a program vagy megnyílik a fájl.
-- **Húzással rendezel.** Ikont a blokkra húzva beteszed, a nyitott blokkból kihúzva visszateszed az asztalra (oda, ahová ejted), másik blokkra húzva átteszed.
-- **Együtt él a sima ikonokkal.** Ami blokkban van, az nincs az asztalon; ami nincs blokkban, az marad rendes Windows-ikon.
-- **A Fájlkezelőben is ott van.** A blokk valódi mappa az Asztal mappádban, tehát az `Asztal` alatt ugyanúgy megtalálod a fájljaidat. Semmi nincs elrejtve.
-- **Nem kell telepíteni semmit.** Egyetlen kis program, a Windows beépített fordítójával fordul.
+> The app's menus and the code comments are currently in Hungarian.
 
-## Hogyan működik
+## How it works
 
-- **A blokk = mappa az Asztalon.** Új blokk létrehozásakor egy mappa készül az Asztal mappádban a blokk nevével. Amit a blokkba teszel, az ebbe a mappába **költözik**; amit kihúzol, az visszaköltözik az Asztalra.
-- **A képet a Windows rajzolja.** A program megrajzolja a blokk képét, és a mappa saját ikonjaként állítja be. Ezért a blokk akkor is a helyén van és jól néz ki, ha a program éppen nem fut – ilyenkor dupla kattintásra sima mappaként nyílik.
-- **A program a kattintást kezeli.** Minden blokk ikonja fölött egy láthatatlan réteg ül: ez nyitja ki a panelt kattintásra, kezeli a húzást és a ráejtett fájlokat.
-- **Követi a mappát.** Ha a Fájlkezelőben teszel be vagy veszel ki valamit egy blokk mappájából, átnevezed vagy törlöd a mappát, a blokk követi.
+- **A block is a folder on the Desktop.** Creating a block creates a folder in your Desktop folder with the block's name. What you put into the block is **moved** into that folder; what you drag out is moved back to the Desktop.
+- **Windows draws the picture.** DeskBlocks renders the block's picture and sets it as the folder's own icon. So a block stays in place and looks right even when DeskBlocks is not running – it then opens as an ordinary folder on double-click.
+- **DeskBlocks handles the click.** An invisible layer sits over each block's icon: it opens the panel on click and handles dragging and dropped files.
+- **It follows the folder.** If you add or remove something in a block's folder in File Explorer, or rename or delete the folder, the block follows.
 
-## Fordítás és indítás
+## Build and run
 
-Windows 11-en készült, és ott lett kipróbálva. Fejlesztőkészlet nem kell hozzá: a `build.ps1` a Windowsba épített .NET Framework fordítót használja.
+Built and tried on Windows 11. No SDK is needed: `build.ps1` uses the .NET Framework compiler built into Windows.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Ez létrehozza az `Asztalfiok.exe` fájlt a mappában. Indítsd el dupla kattintással. A tálca értesítési területén megjelenik egy kék, négypöttyös ikon; az első blokkot onnan hozod létre (jobb klikk → **Új blokk**).
+This produces `DeskBlocks.exe` in the folder. Start it with a double-click. A blue icon with four dots appears in the notification area of the taskbar; create your first block from there (right-click → **Új blokk**, "New block").
 
-## Használat
+## Usage
 
-| Mit szeretnél | Hogyan |
+Menu labels are shown as they appear in the app, with the English meaning in brackets.
+
+| To do this | Do this |
 |---|---|
-| Új blokk | Jobb klikk a tálcaikonon vagy egy blokkon → **Új blokk**. Rögtön el is nevezheted. |
-| Blokk megnyitása | Kattints rá. Bezárás: Esc, mellékattintás, vagy újabb kattintás a blokkra. |
-| Program indítása | A nyitott blokkban kattints az ikonra. |
-| Ikon betétele | Húzd az ikont az asztalról vagy a Fájlkezelőből a blokkra. |
-| Ikon kivétele | A nyitott blokkból húzd ki az asztalra, vagy jobb klikk → **Vissza az asztalra**. |
-| Áttétel másik blokkba | A nyitott blokkból húzd a másik blokk ikonjára. |
-| Blokk áthelyezése | Fogd meg a blokkot, és húzd arrébb. |
-| Átnevezés | A nyitott blokk címére kattintva, vagy jobb klikk → **Átnevezés**. A mappa is átneveződik. |
-| Blokk törlése | Jobb klikk → **Blokk törlése**. A tartalma visszakerül az asztalra, semmi nem vész el. |
-| Mappa megnyitása | Jobb klikk a blokkon → **Mappa megnyitása a Fájlkezelőben**. |
-| Indítás a Windowszal | Jobb klikk a tálcaikonon → **Indítás a Windowszal**. |
-| Kilépés | Jobb klikk a tálcaikonon → **Kilépés**. |
+| Create a block | Right-click the tray icon or a block → **Új blokk** (New block). You can name it straight away. |
+| Open a block | Click it. Close with Esc, a click elsewhere, or another click on the block. |
+| Start a program | Click its icon in the open block. |
+| Put an icon in | Drag it from the desktop or from File Explorer onto the block. |
+| Take an icon out | Drag it out of the open block onto the desktop, or right-click → **Vissza az asztalra** (Back to the desktop). |
+| Move to another block | Drag it from the open block onto the other block's icon. |
+| Move a block | Grab the block and drag it. |
+| Rename | Click the title of the open block, or right-click → **Átnevezés** (Rename). The folder is renamed too. |
+| Delete a block | Right-click → **Blokk törlése** (Delete block). Its contents go back to the desktop; nothing is lost. |
+| Open the folder | Right-click a block → **Mappa megnyitása a Fájlkezelőben** (Open folder in File Explorer). |
+| Start with Windows | Right-click the tray icon → **Indítás a Windowszal** (Start with Windows). |
+| Quit | Right-click the tray icon → **Kilépés** (Quit). |
 
-### Mi történik azzal, amit egy blokkra húzol
+### What happens to something you drop on a block
 
-- **Az Asztalon lévő fájl, mappa vagy parancsikon** átköltözik a blokk mappájába.
-- **Máshol lévő parancsikonról** másolat készül, az eredeti a helyén marad.
-- **Máshol lévő fájlra vagy mappára** parancsikon készül a blokkban, az eredeti nem mozdul.
-- **A közös asztal parancsikonjáról** (amit a telepítők minden felhasználónak kitesznek) másolat készül. Az eredeti levételéhez rendszergazdai jog kell, ezt a Windows megkérdezi; ha nem engeded, az eredeti az asztalon marad.
+- **A file, folder or shortcut on the Desktop** is moved into the block's folder.
+- **A shortcut from somewhere else** is copied; the original stays where it is.
+- **A file or folder from somewhere else** gets a shortcut in the block; the original does not move.
+- **A shortcut on the shared (all-users) desktop** is copied. Removing the original needs administrator rights, so Windows asks for them; if you decline, the original stays on the desktop.
 
-## Mit ír a gépedre
+## What it writes to your computer
 
-- **Minden blokk mappájába** három rejtett segédfájlt: `.asztalfiok` (ez jelöli blokknak a mappát), `desktop.ini` és egy `asztalfiok-….ico` képfájl. A mappa „csak olvasható” jelölést kap – a Windows így jelöli a testreszabott mappákat, a tartalmát ettől még szabadon módosíthatod.
-- **A program mellé** egy `data` mappát: `blocks.json` (az ikonok sorrendje a blokkokban) és hiba esetén `hiba.log`.
-- **A rendszerleíró adatbázisba** csak akkor ír, ha bekapcsolod az **Indítás a Windowszal** lehetőséget (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, `Asztalfiok` néven).
+- **In each block's folder**, three hidden helper files: `.deskblocks` (marks the folder as a block), `desktop.ini`, and a `deskblocks-….ico` picture. The folder gets the read-only flag – that is how Windows marks customised folders; you can still change its contents freely.
+- **Next to the program**, a `data` folder: `blocks.json` (the order of icons in the blocks) and, if something goes wrong, `hiba.log` (error log).
+- **In the registry**, only if you turn on *Start with Windows* (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `DeskBlocks`).
 
-Fájlt soha nem töröl. Egyetlen kivétel: ha egy blokkból olyan parancsikon-másolatot veszel ki, amelynek az eredetije ma is az asztalon van, a fölösleges másolat a Lomtárba kerül.
+It never deletes your files. One exception: if you take out a shortcut *copy* whose original is still on the desktop, the redundant copy goes to the Recycle Bin.
 
-## Eltávolítás
+## Uninstall
 
-1. Lépj ki a programból (jobb klikk a tálcaikonon → **Kilépés**), és kapcsold ki az **Indítás a Windowszal** lehetőséget, ha be volt kapcsolva.
-2. A blokkok sima mappaként megmaradnak az Asztalon, a tartalmukkal együtt.
-3. Ha a mappák saját képét is le szeretnéd venni: jobb klikk a mappán → Tulajdonságok → Testreszabás → Ikoncsere → Alapértelmezett visszaállítása. A rejtett segédfájlok ezután törölhetők.
+1. Quit the program (right-click the tray icon → **Kilépés**) and turn off *Start with Windows* if it was on.
+2. The blocks remain on the Desktop as ordinary folders, with their contents.
+3. To remove the folders' custom pictures as well: right-click the folder → Properties → Customize → Change Icon → Restore Defaults. The hidden helper files can then be deleted.
 
-## Ismert korlátok
+## Known limitations
 
-- **Egy gépen lett kipróbálva:** Windows 11, 125%-os nagyítás. Más nagyításon, több monitoron és Windows 10-en nincs tesztelve.
-- **A blokk fölötti réteg eltakarja a mappa saját menüjét:** amíg a program fut, a blokkon a jobb klikk az Asztalfiók menüjét hozza fel, nem a Windowsét.
-- **A blokk képe kb. fél–egy másodperccel a változás után frissül.** Ennyi idő kell a Windowsnak az új mappaikon megjelenítéséhez.
-- **A blokkon belüli sorrend nem rendezhető át** húzással; az új elem a végére kerül.
-- **„Ikonok automatikus elrendezése” mellett** a Windows nem engedi megadni, hová kerüljön a kihúzott ikon vagy az áthelyezett blokk.
-- **Memória:** kb. 185 MB-ot használ.
+- **Tried on one machine only:** Windows 11 at 125% display scaling. Other scaling settings, multiple monitors and Windows 10 are untested.
+- **The layer over a block hides the folder's own menu:** while DeskBlocks is running, right-clicking a block shows the DeskBlocks menu, not the Windows one.
+- **A block's picture updates about half a second to a second after a change.** That is how long Windows takes to show a new folder icon.
+- **Items inside a block cannot be reordered** by dragging; a new item goes to the end.
+- **With "Auto arrange icons" turned on**, Windows does not let a program choose where a dragged-out icon or a moved block lands.
+- **Memory:** it uses about 185 MB.
 
-## Tanulságok a Windows mappaikonjairól
+## Notes on Windows folder icons
 
-Ha hasonlót építenél, ezekkel időt spórolsz – mind kimérve, nem a dokumentációból:
+If you build something similar, these may save you time. All of them were measured, not taken from documentation:
 
-- A mappa ikonját a `SHGetSetFolderCustomSettings` függvénnyel érdemes beállítani. Ha a `desktop.ini`-t kézzel írod át, az Intéző időnként a régi tartalmat használja, és sima sárga mappát mutat; ezen sem az `SHChangeNotify`, sem a frissítés nem segít megbízhatóan.
-- Minden új képnek **új fájlnév** kell. Azonos nevű `.ico` megváltozott tartalmát az Intéző nem olvassa újra (`SHUpdateImage`, `SHCNE_UPDATEITEM` és F5 után sem).
-- Az asztal valódi frissítése a `SHELLDLL_DefView` ablaknak küldött `WM_COMMAND 0x7103`. Az `IShellView::Refresh()` hívása COM-on át nem volt hatással.
-- Az ikonok helye az asztalon az `IFolderView` felületen olvasható és állítható (`GetItemPosition`, `SelectAndPositionItems`).
-- A fájlrendszerből végzett mappa-átnevezés után az asztali ikon a helyén marad.
-- Ha egy ablak tulajdonosa a `Progman`, akkor az „asztal megmutatása” (Win+D) után is látszik.
+- Set a folder's icon with `SHGetSetFolderCustomSettings`. If you rewrite `desktop.ini` by hand, Explorer intermittently uses the old contents and shows the plain yellow folder; neither `SHChangeNotify` nor a refresh fixes that reliably.
+- Every new picture needs a **new file name**. Explorer does not re-read an `.ico` whose contents changed under the same name (not after `SHUpdateImage`, `SHCNE_UPDATEITEM`, or F5).
+- A real desktop refresh is `WM_COMMAND 0x7103` sent to the `SHELLDLL_DefView` window. Calling `IShellView::Refresh()` over COM had no effect.
+- Desktop icon positions can be read and set through `IFolderView` (`GetItemPosition`, `SelectAndPositionItems`).
+- A desktop icon keeps its position when its folder is renamed through the file system.
+- A window owned by `Progman` stays visible after "Show desktop" (Win+D).
 
-## A forráskód felépítése
+## Source layout
 
-| Fájl | Mi van benne |
+| File | Contents |
 |---|---|
-| `src/Core.cs` | A program magja: indulás, blokkok kezelése, költöztetés, tálcaikon. |
-| `src/Model.cs` | Adatok és fájlkezelés: blokk = mappa, jelölőfájl, egyeztetés a mappa tartalmával. |
-| `src/IconBaker.cs` | A blokk képének megrajzolása és beállítása a mappa ikonjaként. |
-| `src/TileWindow.cs` | A blokk ikonja fölötti láthatatlan réteg: kattintás, húzás, ráejtés. |
-| `src/FolderPopup.cs` | A kinyíló áttetsző panel és a kihúzás. |
-| `src/DesktopIcons.cs` | Az asztali ikonok helyének olvasása és állítása. |
-| `src/Icons.cs`, `src/Native.cs` | Rendszerikonok lekérése és a Windows-hívások. |
-| `build.ps1` | Fordítás és az alkalmazásikon előállítása. |
+| `src/Core.cs` | The core: start-up, block handling, moving files, tray icon. |
+| `src/Model.cs` | Data and file handling: block = folder, marker file, syncing with the folder's contents. |
+| `src/IconBaker.cs` | Renders a block's picture and sets it as the folder's icon. |
+| `src/TileWindow.cs` | The invisible layer over a block's icon: click, drag, drop. |
+| `src/FolderPopup.cs` | The translucent panel that opens, and dragging items out. |
+| `src/DesktopIcons.cs` | Reading and setting desktop icon positions. |
+| `src/Icons.cs`, `src/Native.cs` | Fetching system icons and the Windows API calls. |
+| `build.ps1` | Builds the program and generates the app icon. |
 
-A kód C# 5-ös szinten marad, mert a Windowsba épített fordító ennyit tud.
+The code stays at C# 5, because that is what the compiler built into Windows supports.
 
-## Licenc
+## License
 
-Ehhez a tárolóhoz még nincs licenc megadva. A kód megtekinthető, de felhasználási jog külön engedély nélkül nem jár hozzá.
+No license has been chosen for this repository yet. The code is visible, but no rights to use it are granted without separate permission.
 
 ---
 
-A program Claude Code segítségével készült.
+Built with the help of Claude Code.

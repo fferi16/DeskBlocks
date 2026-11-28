@@ -1,13 +1,13 @@
-# Az Asztalfiok forditasa a Windows beepitett .NET Framework forditojaval (nem kell hozza semmit telepiteni).
-# Hasznalat:  powershell -ExecutionPolicy Bypass -File .\build.ps1
+# Builds DeskBlocks with the .NET Framework compiler that ships with Windows (nothing to install).
+# Usage:  powershell -ExecutionPolicy Bypass -File .\build.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $fw   = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
 $csc  = Join-Path $fw "csc.exe"
 $ico  = Join-Path $root "app.ico"
-$out  = Join-Path $root "Asztalfiok.exe"
+$out  = Join-Path $root "DeskBlocks.exe"
 
-# --- ikon (csak ha meg nincs): kek, lekerekitett negyzet 2x2 feher ponttal ---
+# --- app icon (only if missing): blue rounded square with 2x2 white dots ---
 if (-not (Test-Path -LiteralPath $ico)) {
     Add-Type -AssemblyName System.Drawing
     function New-RoundedPath([single]$x, [single]$y, [single]$w, [single]$h, [single]$r) {
@@ -58,10 +58,10 @@ if (-not (Test-Path -LiteralPath $ico)) {
     }
     foreach ($p in $pngs) { $bw.Write($p) }
     $bw.Close(); $fs.Close()
-    Write-Host "ikon elkeszult: $ico"
+    Write-Host "icon created: $ico"
 }
 
-# --- forditas ---
+# --- compile ---
 $src = Get-ChildItem -LiteralPath (Join-Path $root "src") -Filter *.cs | ForEach-Object { $_.FullName }
 $cscArgs = @(
     "/nologo", "/target:winexe", "/platform:x64", "/optimize+", "/codepage:65001", "/utf8output",
@@ -72,5 +72,5 @@ $cscArgs = @(
     "/r:System.dll", "/r:System.Core.dll", "/r:Microsoft.VisualBasic.dll"
 ) + $src
 & $csc @cscArgs
-if ($LASTEXITCODE -ne 0) { Write-Host "FORDITASI HIBA (exit $LASTEXITCODE)"; exit $LASTEXITCODE }
-Write-Host ("kesz: {0}  ({1:N0} KB)" -f $out, ((Get-Item -LiteralPath $out).Length / 1KB))
+if ($LASTEXITCODE -ne 0) { Write-Host "BUILD FAILED (exit $LASTEXITCODE)"; exit $LASTEXITCODE }
+Write-Host ("built: {0}  ({1:N0} KB)" -f $out, ((Get-Item -LiteralPath $out).Length / 1KB))

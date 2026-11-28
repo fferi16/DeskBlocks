@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Asztalfiok
+namespace DeskBlocks
 {
     [StructLayout(LayoutKind.Sequential)]
     struct POINT { public int X; public int Y; }
