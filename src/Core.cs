@@ -229,6 +229,9 @@ namespace DeskBlocks
             Dictionary<string, POINT> items;
             try { items = DesktopIcons.GetItems(); }
             catch (Exception ex) { Store.Log("Ikonhelyek lekerdezese nem sikerult: " + ex.Message); return; }
+            // A Windows a munkaterulet magassagahoz igazitja az ikonracs sorkozet (pl. dokk vagy talca megjelenesekor),
+            // ezert minden igazitas elott ujra kell olvasni.
+            ReadSpacing();
             int vx = WF.SystemInformation.VirtualScreen.Left;
             int vy = WF.SystemInformation.VirtualScreen.Top;
             double spx = SpacingX * Scale, spy = SpacingY * Scale;
