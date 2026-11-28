@@ -13,7 +13,7 @@ Android-style folders for the Windows desktop. Group your icons into blocks; a b
 - **Everything stays visible in File Explorer.** A block is a real folder in your Desktop folder, so your files are right there under `Desktop`. Nothing is hidden away.
 - **Nothing to install.** One small program, built with the compiler that ships with Windows.
 
-> The app's menus and the code comments are currently in Hungarian.
+> The interface is available in **English and Hungarian**. It follows the Windows display language, and you can switch it any time from the tray icon → **Nyelv / Language**. Code comments are in Hungarian.
 
 ## How it works
 
@@ -30,26 +30,25 @@ Built and tried on Windows 11. No SDK is needed: `build.ps1` uses the .NET Frame
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-This produces `DeskBlocks.exe` in the folder. Start it with a double-click. A blue icon with four dots appears in the notification area of the taskbar; create your first block from there (right-click → **Új blokk**, "New block").
+This produces `DeskBlocks.exe` in the folder. Start it with a double-click. A blue icon with four dots appears in the notification area of the taskbar; create your first block from there (right-click → **New block**).
 
 ## Usage
 
-Menu labels are shown as they appear in the app, with the English meaning in brackets.
-
 | To do this | Do this |
 |---|---|
-| Create a block | Right-click the tray icon or a block → **Új blokk** (New block). You can name it straight away. |
+| Create a block | Right-click the tray icon or a block → **New block**. You can name it straight away. |
 | Open a block | Click it. Close with Esc, a click elsewhere, or another click on the block. |
 | Start a program | Click its icon in the open block. |
 | Put an icon in | Drag it from the desktop or from File Explorer onto the block. |
-| Take an icon out | Drag it out of the open block onto the desktop, or right-click → **Vissza az asztalra** (Back to the desktop). |
+| Take an icon out | Drag it out of the open block onto the desktop, or right-click → **Back to the desktop**. |
 | Move to another block | Drag it from the open block onto the other block's icon. |
 | Move a block | Grab the block and drag it. |
-| Rename | Click the title of the open block, or right-click → **Átnevezés** (Rename). The folder is renamed too. |
-| Delete a block | Right-click → **Blokk törlése** (Delete block). Its contents go back to the desktop; nothing is lost. |
-| Open the folder | Right-click a block → **Mappa megnyitása a Fájlkezelőben** (Open folder in File Explorer). |
-| Start with Windows | Right-click the tray icon → **Indítás a Windowszal** (Start with Windows). |
-| Quit | Right-click the tray icon → **Kilépés** (Quit). |
+| Rename | Click the title of the open block, or right-click → **Rename**. The folder is renamed too. |
+| Delete a block | Right-click → **Delete block**. Its contents go back to the desktop; nothing is lost. |
+| Open the folder | Right-click a block → **Open folder in File Explorer**. |
+| Change language | Right-click the tray icon → **Nyelv / Language** → English or Magyar. |
+| Start with Windows | Right-click the tray icon → **Start with Windows**. |
+| Quit | Right-click the tray icon → **Quit**. |
 
 ### What happens to something you drop on a block
 
@@ -61,14 +60,14 @@ Menu labels are shown as they appear in the app, with the English meaning in bra
 ## What it writes to your computer
 
 - **In each block's folder**, three hidden helper files: `.deskblocks` (marks the folder as a block), `desktop.ini`, and a `deskblocks-….ico` picture. The folder gets the read-only flag – that is how Windows marks customised folders; you can still change its contents freely.
-- **Next to the program**, a `data` folder: `blocks.json` (the order of icons in the blocks) and, if something goes wrong, `hiba.log` (error log).
+- **Next to the program**, a `data` folder: `blocks.json` (the order of icons in the blocks and the chosen language) and, if something goes wrong, `error.log`.
 - **In the registry**, only if you turn on *Start with Windows* (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, value `DeskBlocks`).
 
 It never deletes your files. One exception: if you take out a shortcut *copy* whose original is still on the desktop, the redundant copy goes to the Recycle Bin.
 
 ## Uninstall
 
-1. Quit the program (right-click the tray icon → **Kilépés**) and turn off *Start with Windows* if it was on.
+1. Quit the program (right-click the tray icon → **Quit**) and turn off *Start with Windows* if it was on.
 2. The blocks remain on the Desktop as ordinary folders, with their contents.
 3. To remove the folders' custom pictures as well: right-click the folder → Properties → Customize → Change Icon → Restore Defaults. The hidden helper files can then be deleted.
 
@@ -103,13 +102,14 @@ If you build something similar, these may save you time. All of them were measur
 | `src/FolderPopup.cs` | The translucent panel that opens, and dragging items out. |
 | `src/DesktopIcons.cs` | Reading and setting desktop icon positions. |
 | `src/Icons.cs`, `src/Native.cs` | Fetching system icons and the Windows API calls. |
+| `src/Lang.cs` | The interface language (English / Hungarian). |
 | `build.ps1` | Builds the program and generates the app icon. |
 
 The code stays at C# 5, because that is what the compiler built into Windows supports.
 
 ## License
 
-No license has been chosen for this repository yet. The code is visible, but no rights to use it are granted without separate permission.
+[MIT](LICENSE) – use it, change it, share it; no warranty.
 
 ---
 

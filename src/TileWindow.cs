@@ -216,14 +216,14 @@ namespace DeskBlocks
         {
             e.Handled = true;
             ContextMenu menu = new ContextMenu();
-            menu.Items.Add(MakeItem("Megnyitás", delegate { core.OpenPopup(this, false); }));
-            menu.Items.Add(MakeItem("Átnevezés", delegate { core.OpenPopup(this, true); }));
-            menu.Items.Add(MakeItem("Mappa megnyitása a Fájlkezelőben", delegate { core.OpenFolder(this); }));
+            menu.Items.Add(MakeItem(L.T("Megnyitás", "Open"), delegate { core.OpenPopup(this, false); }));
+            menu.Items.Add(MakeItem(L.T("Átnevezés", "Rename"), delegate { core.OpenPopup(this, true); }));
+            menu.Items.Add(MakeItem(L.T("Mappa megnyitása a Fájlkezelőben", "Open folder in File Explorer"), delegate { core.OpenFolder(this); }));
             menu.Items.Add(new Separator());
-            menu.Items.Add(MakeItem("Új blokk", delegate { core.NewBlock(this); }));
-            menu.Items.Add(MakeItem("Blokk törlése", delegate { core.DeleteBlock(this); }));
+            menu.Items.Add(MakeItem(L.T("Új blokk", "New block"), delegate { core.NewBlock(this); }));
+            menu.Items.Add(MakeItem(L.T("Blokk törlése", "Delete block"), delegate { core.DeleteBlock(this); }));
             menu.Items.Add(new Separator());
-            menu.Items.Add(MakeItem("Kilépés a DeskBlocksból", delegate { core.Quit(); }));
+            menu.Items.Add(MakeItem(L.T("Kilépés a DeskBlocksból", "Quit DeskBlocks"), delegate { core.Quit(); }));
             menu.PlacementTarget = highlight;
             menu.Closed += delegate { SendToBottom(); };
             Native.SetForegroundWindow(Hwnd);

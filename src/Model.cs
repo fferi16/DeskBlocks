@@ -33,6 +33,8 @@ namespace DeskBlocks
 
     public class StoreData
     {
+        // A felulet nyelve: "hu", "en", vagy ures = a Windows nyelve szerint.
+        public string Language { get; set; }
         public List<BlockData> Blocks { get; set; }
         public StoreData() { Blocks = new List<BlockData>(); }
     }
@@ -102,7 +104,7 @@ namespace DeskBlocks
         {
             try
             {
-                File.AppendAllText(System.IO.Path.Combine(DataDir ?? ".", "hiba.log"),
+                File.AppendAllText(System.IO.Path.Combine(DataDir ?? ".", "error.log"),
                     DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  " + msg + Environment.NewLine, Encoding.UTF8);
             }
             catch { }

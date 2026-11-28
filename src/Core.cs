@@ -71,6 +71,7 @@ namespace DeskBlocks
         {
             Store.Init();
             Store.Load();
+            L.Apply(Store.Data.Language);
             try
             {
                 using (SD.Graphics g = SD.Graphics.FromHwnd(IntPtr.Zero)) Scale = g.DpiX / 96.0;
@@ -459,7 +460,8 @@ namespace DeskBlocks
             catch (Exception ex)
             {
                 Store.Log("A blokk atnevezese nem sikerult: " + ex.Message);
-                Warn("Nem sikerült átnevezni a blokkot (lehet, hogy egy fájlja éppen használatban van).");
+                Warn(L.T("Nem sikerült átnevezni a blokkot (lehet, hogy egy fájlja éppen használatban van).",
+                         "Could not rename the block (one of its files may be in use)."));
             }
             tile.Refresh();
             Store.Save();
@@ -555,7 +557,8 @@ namespace DeskBlocks
             }
             Store.Save();
             if (failed.Count > 0)
-                Warn("Nem sikerült a blokkba tenni (lehet, hogy éppen használatban van):\n\n" + string.Join("\n", failed.ToArray()));
+                Warn(L.T("Nem sikerült a blokkba tenni (lehet, hogy éppen használatban van):",
+                         "Could not put these into the block (they may be in use):") + "\n\n" + string.Join("\n", failed.ToArray()));
         }
 
         // A kozos asztalon maradt eredeti parancsikon levetele: ehhez rendszergazdai engedely kell (a Windows megkerdezi).
@@ -613,7 +616,8 @@ namespace DeskBlocks
             catch (Exception ex)
             {
                 Store.Log("Asztalra helyezes nem sikerult (" + item.Path + "): " + ex.Message);
-                Warn("Nem sikerült az asztalra tenni (lehet, hogy éppen használatban van):\n\n" + item.Name);
+                Warn(L.T("Nem sikerült az asztalra tenni (lehet, hogy éppen használatban van):",
+                         "Could not put this on the desktop (it may be in use):") + "\n\n" + item.Name);
             }
         }
 
@@ -640,7 +644,8 @@ namespace DeskBlocks
             catch (Exception ex)
             {
                 Store.Log("Athelyezes masik blokkba nem sikerult (" + item.Path + "): " + ex.Message);
-                Warn("Nem sikerült áthelyezni (lehet, hogy éppen használatban van):\n\n" + item.Name);
+                Warn(L.T("Nem sikerült áthelyezni (lehet, hogy éppen használatban van):",
+                         "Could not move this (it may be in use):") + "\n\n" + item.Name);
             }
         }
 
@@ -667,12 +672,13 @@ namespace DeskBlocks
         {
             BlockData b = new BlockData();
             b.Id = Guid.NewGuid().ToString("N");
-            b.Name = "Új blokk";
+            b.Name = L.T("Új blokk", "New block");
             try { Store.CreateFolder(b); }
             catch (Exception ex)
             {
                 Store.Log("Uj blokk mappajat nem sikerult letrehozni: " + ex.Message);
-                Warn("Nem sikerült létrehozni az új blokk mappáját az Asztalon.");
+                Warn(L.T("Nem sikerült létrehozni az új blokk mappáját az Asztalon.",
+                         "Could not create the new block's folder on the Desktop."));
                 return;
             }
             IconBaker.Bake(b);
@@ -702,7 +708,8 @@ namespace DeskBlocks
         public void DeleteBlock(TileWindow tile)
         {
             MessageBoxResult res = MessageBox.Show(
-                "Törlöd a(z) „" + tile.Block.Name + "” blokkot?\n\nA benne lévő elemek visszakerülnek az asztalra, semmi nem vész el.",
+                L.T("Törlöd a(z) „" + tile.Block.Name + "” blokkot?\n\nA benne lévő elemek visszakerülnek az asztalra, semmi nem vész el.",
+                    "Delete the block “" + tile.Block.Name + "”?\n\nIts contents go back to the desktop; nothing is lost."),
                 "DeskBlocks", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
             if (res != MessageBoxResult.Yes) return;
             if (popup != null) popup.SafeClose();
@@ -727,7 +734,8 @@ namespace DeskBlocks
                 // Ami nem ment at, az a mappaban marad, es a blokk is megmarad vele.
                 Store.Save();
                 tile.Refresh();
-                Warn(failed + " elemet nem sikerült az asztalra tenni (lehet, hogy használatban van), ezért a blokk megmaradt velük.");
+                Warn(L.T(failed + " elemet nem sikerült az asztalra tenni (lehet, hogy használatban van), ezért a blokk megmaradt velük.",
+                         failed + " item(s) could not be put on the desktop (they may be in use), so the block was kept with them."));
                 return;
             }
             try
@@ -778,20 +786,49 @@ namespace DeskBlocks
             tray.Text = "DeskBlocks";
             try { tray.Icon = MakeTrayIcon(); } catch { tray.Icon = SD.SystemIcons.Application; }
 
+            BuildTrayMenu();
+            tray.Visible = true;
+        }
+
+        // A talcaikon menuje a valasztott nyelven. Nyelvvaltaskor ujraepitjuk.
+        void BuildTrayMenu()
+        {
             WF.ContextMenuStrip menu = new WF.ContextMenuStrip();
-            menu.Items.Add("Új blokk", null, delegate { NewBlock(null); });
-            WF.ToolStripMenuItem auto = new WF.ToolStripMenuItem("Indítás a Windowszal");
+            menu.Items.Add(L.T("Új blokk", "New block"), null, delegate { NewBlock(null); });
+            WF.ToolStripMenuItem auto = new WF.ToolStripMenuItem(L.T("Indítás a Windowszal", "Start with Windows"));
             auto.Click += delegate
             {
                 SetAutostart(!IsAutostart());
                 auto.Checked = IsAutostart();
             };
             menu.Items.Add(auto);
+
+            // Nyelvvalaszto: mindket nyelven olvashato a felirata, hogy barmelyikbol vissza lehessen talalni.
+            WF.ToolStripMenuItem lang = new WF.ToolStripMenuItem("Nyelv / Language");
+            WF.ToolStripMenuItem hu = new WF.ToolStripMenuItem("Magyar");
+            hu.Checked = !L.English;
+            hu.Click += delegate { SetLanguage("hu"); };
+            WF.ToolStripMenuItem en = new WF.ToolStripMenuItem("English");
+            en.Checked = L.English;
+            en.Click += delegate { SetLanguage("en"); };
+            lang.DropDownItems.Add(hu);
+            lang.DropDownItems.Add(en);
+            menu.Items.Add(lang);
+
             menu.Items.Add(new WF.ToolStripSeparator());
-            menu.Items.Add("Kilépés", null, delegate { Quit(); });
+            menu.Items.Add(L.T("Kilépés", "Quit"), null, delegate { Quit(); });
             menu.Opening += delegate { auto.Checked = IsAutostart(); };
             tray.ContextMenuStrip = menu;
-            tray.Visible = true;
+        }
+
+        void SetLanguage(string code)
+        {
+            Store.Data.Language = code;
+            L.Apply(code);
+            Store.Save();
+            if (popup != null) popup.SafeClose();
+            // A menut csak a kattintas lezarulta utan csereljuk le (eppen belole hivtak minket).
+            Application.Current.Dispatcher.BeginInvoke(new Action(BuildTrayMenu));
         }
 
         static SD.Icon MakeTrayIcon()

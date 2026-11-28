@@ -184,7 +184,7 @@ namespace DeskBlocks
             title.Margin = new Thickness(16, 14, 16, 8);
             title.MaxLength = 40;
             title.Effect = TextShadow;
-            title.ToolTip = "Kattints ide az átnevezéshez";
+            title.ToolTip = L.T("Kattints ide az átnevezéshez", "Click here to rename");
             title.LostKeyboardFocus += delegate { CommitTitle(); };
             title.KeyDown += delegate(object s, KeyEventArgs e)
             {
@@ -197,7 +197,7 @@ namespace DeskBlocks
             if (n == 0)
             {
                 TextBlock hint = new TextBlock();
-                hint.Text = "Üres blokk. Húzz ikonokat az asztalról a csempére.";
+                hint.Text = L.T("Üres blokk. Húzz ikonokat az asztalról a blokkra.", "Empty block. Drag icons from the desktop onto it.");
                 hint.Foreground = TextDim;
                 hint.FontSize = 13;
                 hint.TextWrapping = TextWrapping.Wrap;
@@ -390,13 +390,13 @@ namespace DeskBlocks
 
             ContextMenu menu = new ContextMenu();
             MenuItem open = new MenuItem();
-            open.Header = "Megnyitás";
+            open.Header = L.T("Megnyitás", "Open");
             open.Click += delegate { Launch(it); };
             MenuItem where = new MenuItem();
-            where.Header = "Fájl helyének megnyitása";
+            where.Header = L.T("Fájl helyének megnyitása", "Open file location");
             where.Click += delegate { ShowInExplorer(it); };
             MenuItem back = new MenuItem();
-            back.Header = "Vissza az asztalra";
+            back.Header = L.T("Vissza az asztalra", "Back to the desktop");
             back.Click += delegate
             {
                 SafeClose();
@@ -490,7 +490,7 @@ namespace DeskBlocks
             catch (Exception ex)
             {
                 Store.Log("Inditas hiba (" + it.Path + "): " + ex.Message);
-                MessageBox.Show("Nem sikerült megnyitni:\n" + it.Path + "\n\n" + ex.Message, "DeskBlocks", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(L.T("Nem sikerült megnyitni:", "Could not open:") + "\n" + it.Path + "\n\n" + ex.Message, "DeskBlocks", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
