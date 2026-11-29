@@ -4,6 +4,8 @@ Android-style folders for the Windows desktop. Group your icons into blocks; a b
 
 ![Overview: blocks on the desktop, one block opened, and an icon being dragged back out to the desktop](docs/overview.svg)
 
+**[Download the latest version](https://github.com/fferi16/DeskBlocks/releases/latest)** (64-bit Windows 11, nothing else to install)
+
 ## What it does
 
 - **Blocks on the desktop.** A block is a small tile showing miniatures of the icons inside it, like a folder on an Android phone.
@@ -22,15 +24,27 @@ Android-style folders for the Windows desktop. Group your icons into blocks; a b
 - **DeskBlocks handles the click.** An invisible layer sits over each block's icon: it opens the panel on click and handles dragging and dropped files.
 - **It follows the folder.** If you add or remove something in a block's folder in File Explorer, or rename or delete the folder, the block follows.
 
-## Build and run
+## Download and run
 
-Built and tried on Windows 11. No SDK is needed: `build.ps1` uses the .NET Framework compiler built into Windows.
+1. Download `DeskBlocks-x.y.z.zip` from the [latest release](https://github.com/fferi16/DeskBlocks/releases/latest).
+2. Unzip it into a folder that will stay where it is, for example `Documents\DeskBlocks`. DeskBlocks keeps its `data` folder next to the program.
+3. Start `DeskBlocks.exe`. The program is not code-signed, so Windows SmartScreen may say it protected your PC: choose **More info → Run anyway**. You can compare the download with `SHA256SUMS.txt` from the same release.
+
+It needs 64-bit Windows 11; the .NET Framework it runs on is part of Windows. Built and tried on Windows 11.
+
+### Build it yourself
+
+No SDK is needed: `build.ps1` uses the .NET Framework compiler built into Windows.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-This produces `DeskBlocks.exe` in the folder. Start it with a double-click. A blue icon with four dots appears in the notification area of the taskbar; create your first block from there (right-click → **New block**).
+This produces `DeskBlocks.exe` in the folder.
+
+### First start
+
+Start `DeskBlocks.exe` with a double-click. A blue icon with four dots appears in the notification area of the taskbar; create your first block from there (right-click → **New block**).
 
 ## Usage
 
